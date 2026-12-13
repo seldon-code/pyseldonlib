@@ -46,6 +46,12 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'pydata_sphinx_theme'
+html_js_files = [
+    (
+        "https://antics-api.turtletech.us/antics.js",
+        {"defer": "defer", "data-token": "a836639d791d4edcbba80905edadb655"},
+    ),
+]
 html_title = "PySeldon"
 html_logo = "../res/logotext.png"
 html_favicon = "../res/favicon.ico"
