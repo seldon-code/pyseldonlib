@@ -1,0 +1,13 @@
+# PySeldonlib
+
+> Build a network and simulate how opinions change under DeGroot, Deffuant and activity-driven models using the Seldon Python bindings.
+
+## Manual
+
+- [Overview](https://seldon-code.github.io/pyseldonlib/)
+- [Installation](https://seldon-code.github.io/pyseldonlib/install.html)
+- [Quick start](https://seldon-code.github.io/pyseldonlib/quickstart.html)
+- [DeGroot example](https://seldon-code.github.io/pyseldonlib/examples/degrootmodel.html)
+- [Network example](https://seldon-code.github.io/pyseldonlib/examples/network.html)
+- [API reference](https://seldon-code.github.io/pyseldonlib/source/reference/index.html)
+- [Source](https://github.com/seldon-code/pyseldonlib)

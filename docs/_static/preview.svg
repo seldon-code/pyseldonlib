@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">PySeldonlib</title>
+  <desc id="desc">Build a network and simulate how opinions change under DeGroot, Deffuant and activity-driven models using the Seldon Python bindings.</desc>
+  <rect width="1200" height="630" fill="#132137"/>
+  <path d="M712 0h488v630H712z" fill="#92e2c7"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#faf7ed">
+    <text x="62" y="90" fill="#92e2c7" font-size="22" font-weight="bold" letter-spacing="4">SELDON</text>
+    <text x="56" y="285" font-weight="bold" font-size="76" letter-spacing="-3">PySeldonlib</text>
+    <text x="61" y="407" font-size="35">Opinion dynamics</text>
+    <text x="61" y="455" font-size="35">in Python</text>
+    <path d="M62 533h585" stroke="#6b7889"/>
+    <text x="62" y="579" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#92e2c7">seldon-code.github.io/pyseldonlib</text>
+  </g>
+  <g transform="translate(780 140)">
+    <path d="M24 95L133 61" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M24 95L140 183" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M24 95L24 230" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M133 61L140 183" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M140 183L24 230" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M140 183L185 311" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M140 183L219 136" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M24 230L185 311" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M185 311L303 266" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M303 266L219 136" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M219 136L331 76" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M331 76L272 18" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M219 136L272 18" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M133 61L219 136" stroke="#132137" stroke-width="4" fill="none"/>
+    <path d="M303 266L331 76" stroke="#132137" stroke-width="4" fill="none"/>
+    <circle cx="24" cy="95" r="23" fill="#132137"/>
+    <circle cx="24" cy="95" r="15" fill="#fffbef"/>
+    <circle cx="133" cy="61" r="23" fill="#132137"/>
+    <circle cx="133" cy="61" r="15" fill="#fffbef"/>
+    <circle cx="140" cy="183" r="31" fill="#132137"/>
+    <circle cx="140" cy="183" r="21" fill="#fffbef"/>
+    <circle cx="24" cy="230" r="23" fill="#132137"/>
+    <circle cx="24" cy="230" r="15" fill="#fffbef"/>
+    <circle cx="185" cy="311" r="23" fill="#132137"/>
+    <circle cx="185" cy="311" r="15" fill="#fffbef"/>
+    <circle cx="303" cy="266" r="23" fill="#132137"/>
+    <circle cx="303" cy="266" r="15" fill="#f79b83"/>
+    <circle cx="219" cy="136" r="23" fill="#132137"/>
+    <circle cx="219" cy="136" r="15" fill="#f79b83"/>
+    <circle cx="331" cy="76" r="23" fill="#132137"/>
+    <circle cx="331" cy="76" r="15" fill="#f79b83"/>
+    <circle cx="272" cy="18" r="23" fill="#132137"/>
+    <circle cx="272" cy="18" r="15" fill="#f79b83"/>
+
+  </g>
+</svg>
