@@ -45,7 +45,7 @@ ARTICLE_PAGES = {
 def describe(app, pagename, templatename, context, doctree):
     """Use the page title without any HTML from a code or math role."""
     if "body" in context:
-        body = context["body"].replace('href="https://fsf.org/"', 'href="https://www.fsf.org/"')
+        body = context["body"]
         for doi, url in ARTICLE_PAGES.items():
             body = body.replace(f'href="https://doi.org/{doi}"', f'href="{url}"')
         context["body"] = body
