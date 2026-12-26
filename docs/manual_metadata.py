@@ -32,8 +32,23 @@ SUMMARIES = {
 }
 
 
+# Keep the published DOIs in the bibliography and in the link text. The
+# publisher redirects block some readers, so link to the indexed articles.
+ARTICLE_PAGES = {
+    "10.1080/01621459.1974.10480137": "https://www.jstor.org/stable/2285509",
+    "10.1142/S0219525900000078": (
+        "https://ideas.repec.org/a/wsi/acsxxx/v03y2000i01n04ns0219525900000078.html"
+    ),
+}
+
+
 def describe(app, pagename, templatename, context, doctree):
     """Use the page title without any HTML from a code or math role."""
+    if "body" in context:
+        body = context["body"].replace('href="https://fsf.org/"', 'href="https://www.fsf.org/"')
+        for doi, url in ARTICLE_PAGES.items():
+            body = body.replace(f'href="https://doi.org/{doi}"', f'href="{url}"')
+        context["body"] = body
     text = context.get("title") or pagename.rsplit("/", 1)[-1]
     title = " ".join(html.unescape(re.sub(r"<[^>]*>", "", text)).split())
     label = title if pagename == "index" else f"{title} | PySeldonlib"
@@ -79,6 +94,11 @@ def sitemap(app, exception):
     """Only advertise pages in the current manual, even on incremental builds."""
     if exception is not None or app.builder.name != "html":
         return
+    # The theme copies an internal Jinja template alongside its bundles.
+    # Keep it with the build intermediates, outside the published manual.
+    template = Path(app.outdir) / "_static" / "webpack-macros.html"
+    if template.exists() and "{% macro " in template.read_text(encoding="utf-8"):
+        template.replace(Path(app.outdir).parent / template.name)
     tree = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for name in sorted(app.env.found_docs):
         uri = app.builder.get_target_uri(name)
