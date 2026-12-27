@@ -20,7 +20,7 @@ class Base_Model:
         Run the simulation.
 
         Parameters
-        -----------
+        ----------
         output_dir : str, default="./output"
           The directory to output the files to.
         """
@@ -75,7 +75,7 @@ class Base_Model:
         Access the agents data from the simulation.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent to access. The index is 0-based. If not provided, all agents are returned.
         """

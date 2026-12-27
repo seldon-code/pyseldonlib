@@ -12,7 +12,7 @@ def generate_n_connections(model_string, n_agents:int, n_connections:int, self_i
     Generate n_connections Network for n_agents.
 
     Parameters
-    -----------
+    ----------
     model_string : str
       The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".
     n_agents : int
@@ -25,7 +25,7 @@ def generate_n_connections(model_string, n_agents:int, n_connections:int, self_i
       The seed for the random number generator. If not provided, a random seed is picked.
 
     Returns
-    -----------
+    -------
     Network: The network.
     """
     if model_string == "DeGroot" or model_string == "Deffuant":
@@ -59,7 +59,7 @@ def generate_fully_connected(model_string, n_agents:int, weight:float= None, rng
     Generate a fully connected Network for n_agents.
 
     Parameters
-    -----------
+    ----------
     model_string : str
       The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".
     n_agents : int
@@ -70,7 +70,7 @@ def generate_fully_connected(model_string, n_agents:int, weight:float= None, rng
       The seed for the random number generator. If not provided, a random seed is picked.
 
     Returns
-    -----------
+    -------
     Network: The fully connected network.
     """
     if model_string == "DeGroot" or model_string == "Deffuant":
@@ -89,7 +89,7 @@ def generate_square_lattice(model_string, n_edge: int, weight: float):
     Generate a square lattice Network.
 
     Parameters
-    -----------
+    ----------
     model_string : str
       The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".
     n_edge : int
@@ -98,7 +98,7 @@ def generate_square_lattice(model_string, n_edge: int, weight: float):
       The weight of the agent.
 
     Returns
-    -----------
+    -------
     Network: The square lattice network.
     """
     if model_string == "DeGroot" or model_string == "Deffuant":
@@ -117,14 +117,14 @@ def generate_network_from_file(model_string,file_path):
     Generate a Network from a file.
 
     Parameters
-    -----------
+    ----------
     model_string : str
       The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".
     file_path : str
         The file path.
 
     Returns
-    -----------
+    -------
     Network: The network.
     """
     if model_string == "DeGroot" or model_string == "Deffuant":
@@ -143,7 +143,7 @@ def network_to_file(network, file_path):
     Save the network to a file along with weights.
     
     Parameters
-    -----------
+    ----------
     network : Network
       The network.
       
@@ -168,7 +168,7 @@ def network_to_dot_file(network, file_path):
     Save the network to a dot file. This is a graph description language file.
     
     Parameters
-    -----------
+    ----------
     network : Network
       The network.
       
@@ -193,14 +193,14 @@ def agents_from_file(model_string, file_path):
     Load agents from a file.
     
     Parameters
-    -----------
+    ----------
     model_string : str
       The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".
     file_path : str
       The file path.
       
     Returns
-    -----------
+    -------
     list: The list of agents.
     """
 
@@ -222,7 +222,7 @@ def agents_to_file(network, file_path):
     Save agents to a file.
     
     Parameters
-    -----------
+    ----------
     network : Network
       The network.
       

@@ -7,7 +7,7 @@ class Other_Settings:
     All other settings for the simulation.
 
     Parameters
-    -----------
+    ----------
 
     n_output_agents :  int, default=None
       Write out the agents every n iterations.
