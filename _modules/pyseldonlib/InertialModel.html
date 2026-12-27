@@ -452,13 +452,9 @@
                   
   <h1>Source code for pyseldonlib.InertialModel</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">In the study of Social Opinion Dynamics, it is essential to consider various factors that influence the formation and dissemination of opinions within networks of agents. The Activity Driven Inertial Model (or just Inertial Model) expands upon the traditional Activity Driven Model by introducing an additional parameter: the friction coefficient. This model simulates the evolution of opinions over time, capturing the complex interactions that lead to consensus formation, polarization, and the influence of external entities such as bots.</span>
-
-<span class="sd">The friction coefficient in this model represents the resistance to change in an agent's opinion, introducing an inertial effect. This concept is akin to physical inertia, where an agent's opinion resists sudden changes, leading to smoother transitions in the opinion landscape. This feature adds realism by modeling how strongly held beliefs or social inertia can slow the pace of opinion change, even in the face of active social interactions.</span>
-
-<span class="sd">Like the traditional Activity Driven Model, the Inertial Model is highly configurable, allowing users to explore a wide range of scenarios and behaviors by adjusting parameters related to agent activity, social influence, homophily, and now, opinion inertia. The model also considers the role of bots—agents with fixed opinions—who interact with humans on social media platforms, influencing human-machine interactions in opinion dynamics.</span>
-
-<span class="sd">Key features as discussed in the Activity Driven Model:</span>
+<span class="sd">The inertial model retains the rate at which each opinion is changing.</span>
+<span class="sd">Friction damps this motion. Two agents with the same current opinion and the</span>
+<span class="sd">same contacts can therefore move differently at the next step.</span>
 
 <span class="sd">Temporal Dynamics</span>
 <span class="sd">-----------------</span>
@@ -530,30 +526,21 @@
 <span class="sd">--------------------</span>
 <span class="sd">The friction coefficient in the Activity Driven Inertial Model represents the resistance to change in an agent's opinion, akin to physical inertia. It introduces an inertial effect that causes opinions to change more gradually, reflecting the persistence of strongly held beliefs and social inertia in opinion dynamics.</span>
 
-<span class="sd">Example:</span>
-<span class="sd">---------</span>
+<span class="sd">Example</span>
+<span class="sd">-------</span>
+<span class="sd">&gt;&gt;&gt; from pathlib import Path</span>
+<span class="sd">&gt;&gt;&gt; from tempfile import TemporaryDirectory</span>
 <span class="sd">&gt;&gt;&gt; from pyseldonlib import Inertial_Model</span>
-<span class="sd">&gt;&gt;&gt; # Create the Inertial Model</span>
-<span class="sd">&gt;&gt;&gt; model = Inertial_Model(max_iterations=1000, convergence_tol=1e-6)</span>
-<span class="sd">&gt;&gt;&gt; # Run the simulation</span>
-<span class="sd">&gt;&gt;&gt; model.run("output_dir")</span>
-<span class="sd">&gt;&gt;&gt; # Access the network</span>
-<span class="sd">&gt;&gt;&gt; network = model.get_Network()</span>
-<span class="sd">&gt;&gt;&gt; # Access the opinions of the agents</span>
-<span class="sd">&gt;&gt;&gt; opinions = model.agents_opinions()</span>
-<span class="sd">&gt;&gt;&gt; activity = model.agents_activity()</span>
-<span class="sd">&gt;&gt;&gt; reluctance = model.agents_reluctance()</span>
+<span class="sd">&gt;&gt;&gt; model = Inertial_Model(max_iterations=100, dt=0.01, rng_seed=120)</span>
+<span class="sd">&gt;&gt;&gt; with TemporaryDirectory() as directory:</span>
+<span class="sd">...     model.run(str(Path(directory) / "results"))</span>
+<span class="sd">&gt;&gt;&gt; network = model.Network</span>
+<span class="sd">&gt;&gt;&gt; opinions = model.agent_opinion()</span>
+<span class="sd">&gt;&gt;&gt; activity = model.agent_activity()</span>
+<span class="sd">&gt;&gt;&gt; reluctance = model.agent_reluctance()</span>
 <span class="sd">&gt;&gt;&gt; velocity = model.agent_velocity()</span>
 
-<span class="sd">Reference:</span>
-<span class="sd">----------</span>
-<span class="sd">.. bibliography::</span>
-<span class="sd">   :style: plain</span>
-
-<span class="sd">   Baumann_2020</span>
-<span class="sd">   Baumann_2021</span>
-
-<span class="sd">*************</span>
+<span class="sd">For the activity-driven model, see :cite:p:`Baumann_2020,Baumann_2021`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">seldoncore</span>
@@ -570,7 +557,7 @@
 <span class="sd">    Inertial Model base class for Simulation.</span>
 
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    max_iterations : int, default=None</span>
 <span class="sd">      The maximum number of iterations to run the simulation. If None, the simulation runs infinitely.</span>
 
@@ -590,14 +577,12 @@
 <span class="sd">      Controversialness of the issue, must be greater than 0.</span>
 
 <span class="sd">    homophily : float, default=0.5</span>
-<span class="sd">      The extent to which similar agents interact with similar other.</span>
-<span class="sd">      Example: If 0.0, agents pick their interaction partners at random.</span>
-<span class="sd">               If 1.0, agents interact only with agents of the same opinion.</span>
+<span class="sd">      When this is zero, agents choose contacts at random. Increasing the</span>
+<span class="sd">      value favors contacts with similar opinions.</span>
 
 <span class="sd">    reciprocity : float, default=0.5</span>
-<span class="sd">      The extent to which agents reciprocate interactions.</span>
-<span class="sd">      Example: If 0.0, agents do not reciprocate interactions.</span>
-<span class="sd">               If 1.0, agents reciprocate all interactions.</span>
+<span class="sd">      Probability of returning a contact. At zero, no contacts are returned.</span>
+<span class="sd">      At one, every contact is returned.</span>
 
 <span class="sd">    K : float, default=3.0</span>
 <span class="sd">      Social interaction strength.</span>
@@ -656,19 +641,13 @@
 <span class="sd">    friction_coefficient : float, default=1.0</span>
 <span class="sd">      The friction coefficient for the inertial model.</span>
 
-<span class="sd">    Attributes</span>
-<span class="sd">    -----------</span>
-<span class="sd">    Network : Network (Object)</span>
-<span class="sd">      The network generated by the simulation.</span>
-
-<span class="sd">    Opinion : Float</span>
-<span class="sd">      The opinions of the agents or nodes of the network.</span>
-
-<span class="sd">    Activity : Float</span>
-<span class="sd">      The activity of the agents or nodes of the network.</span>
-
-<span class="sd">    Reluctance : Float</span>
-<span class="sd">      The reluctance of the agents or nodes of the network.</span>
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    After ``run``, read the network from ``model.Network``. Call</span>
+<span class="sd">    ``model.agent_opinion()`` for all agents or pass a zero-based index</span>
+<span class="sd">    for one agent.</span>
+<span class="sd">    The same index selects an agent in ``agent_activity()`` and</span>
+<span class="sd">    ``agent_reluctance()`` and its velocity in ``agent_velocity()``.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -752,7 +731,7 @@
 <span class="sd">        Access the agents reluctance data from the simulated network.</span>
 
 <span class="sd">        Parameters</span>
-<span class="sd">        -----------</span>
+<span class="sd">        ----------</span>
 <span class="sd">        index : int</span>
 <span class="sd">          The index of the agent to access. The index is 0-based. If not provided, all agents are returned.</span>
 <span class="sd">        """</span>

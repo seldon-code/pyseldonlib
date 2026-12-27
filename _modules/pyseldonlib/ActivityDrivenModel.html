@@ -452,13 +452,9 @@
                   
   <h1>Source code for pyseldonlib.ActivityDrivenModel</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">In the study of Social Opinion Dynamics, it is crucial to consider multiple factors that significantly influence the formation and spread of opinions within networks of agents. The Activity Driven Model addresses this by simulating the evolution of opinions over time, capturing the complex interactions that lead to consensus formation, polarization, and the influence of external entities such as bots.</span>
-
-<span class="sd">This model is highly configurable, allowing users to explore a wide range of scenarios and behaviors by adjusting parameters related to agent activity, social influence, homophily, and more. It also incorporates recent considerations, such as the role of bots—agents with fixed opinions—who interact with humans on social media platforms, thereby influencing human-machine interactions and their effects on opinion dynamics.</span>
-
-<span class="sd">As the name suggests, the `Activity Driven` Model focuses on the activities of agents, which represent the interactions they perform within a social network.</span>
-
-<span class="sd">The key features of this models are :</span>
+<span class="sd">At each time step, an active agent chooses whom to contact. Activity controls</span>
+<span class="sd">how often an agent initiates contact. Homophily affects whom it chooses.</span>
+<span class="sd">The contacts can therefore change at every step, even with fixed parameters.</span>
 
 <span class="sd">Temporal Dynamics</span>
 <span class="sd">-----------------</span>
@@ -526,29 +522,20 @@
 <span class="sd">    Introduces a correlation between an agent's activity level and its reluctance, meaning that activity might influence or be influenced by reluctance.</span>
 <span class="sd">    Allows for more realistic scenarios where active agents may be more or less open to changing their opinions, depending on the sign of the covariance.</span>
 
-<span class="sd">Example:</span>
-<span class="sd">---------</span>
+<span class="sd">Example</span>
+<span class="sd">-------</span>
+<span class="sd">&gt;&gt;&gt; from pathlib import Path</span>
+<span class="sd">&gt;&gt;&gt; from tempfile import TemporaryDirectory</span>
 <span class="sd">&gt;&gt;&gt; from pyseldonlib import Activity_Driven_Model</span>
-<span class="sd">&gt;&gt;&gt; # Create the Activity Driven Model</span>
-<span class="sd">&gt;&gt;&gt; model = Activity_Driven_Model(max_iterations=1000, convergence_tol=1e-6)</span>
-<span class="sd">&gt;&gt;&gt; # Run the simulation</span>
-<span class="sd">&gt;&gt;&gt; model.run("output_dir")</span>
-<span class="sd">&gt;&gt;&gt; # Access the network</span>
-<span class="sd">&gt;&gt;&gt; network = model.get_Network()</span>
-<span class="sd">&gt;&gt;&gt; # Access the opinions of the agents</span>
-<span class="sd">&gt;&gt;&gt; opinions = model.agents_opinions()</span>
-<span class="sd">&gt;&gt;&gt; activity = model.agents_activity()</span>
-<span class="sd">&gt;&gt;&gt; reluctance = model.agents_reluctance()</span>
+<span class="sd">&gt;&gt;&gt; model = Activity_Driven_Model(max_iterations=100, dt=0.01, rng_seed=120)</span>
+<span class="sd">&gt;&gt;&gt; with TemporaryDirectory() as directory:</span>
+<span class="sd">...     model.run(str(Path(directory) / "results"))</span>
+<span class="sd">&gt;&gt;&gt; network = model.Network</span>
+<span class="sd">&gt;&gt;&gt; opinions = model.agent_opinion()</span>
+<span class="sd">&gt;&gt;&gt; activity = model.agent_activity()</span>
+<span class="sd">&gt;&gt;&gt; reluctance = model.agent_reluctance()</span>
 
-<span class="sd">Reference</span>
-<span class="sd">---------</span>
-<span class="sd">.. bibliography::</span>
-<span class="sd">   :style: plain</span>
-
-<span class="sd">   Baumann_2020</span>
-<span class="sd">   Baumann_2021</span>
-
-<span class="sd">*************</span>
+<span class="sd">For the activity-driven model, see :cite:p:`Baumann_2020,Baumann_2021`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">bindings</span><span class="w"> </span><span class="kn">import</span> <span class="n">seldoncore</span>
@@ -566,7 +553,7 @@
 <span class="sd">    Activity Driven Model base class for Simulation.</span>
 
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    max_iterations : int, default=None</span>
 <span class="sd">      The maximum number of iterations to run the simulation. If None, the simulation runs infinitely.</span>
 
@@ -586,14 +573,12 @@
 <span class="sd">      Controversialness of the issue, must be greater than 0.</span>
 
 <span class="sd">    homophily : float, default=0.5</span>
-<span class="sd">      The extent to which similar agents interact with similar other.</span>
-<span class="sd">      Example: If 0.0, agents pick their interaction partners at random.</span>
-<span class="sd">               If 1.0, agents interact only with agents of the same opinion.</span>
+<span class="sd">      When this is zero, agents choose contacts at random. Increasing the</span>
+<span class="sd">      value favors contacts with similar opinions.</span>
 
 <span class="sd">    reciprocity : float, default=0.5</span>
-<span class="sd">      The extent to which agents reciprocate interactions.</span>
-<span class="sd">      Example: If 0.0, agents do not reciprocate interactions.</span>
-<span class="sd">               If 1.0, agents reciprocate all interactions.</span>
+<span class="sd">      Probability of returning a contact. At zero, no contacts are returned.</span>
+<span class="sd">      At one, every contact is returned.</span>
 
 <span class="sd">    K : float, default=3.0</span>
 <span class="sd">      Social interaction strength.</span>
@@ -649,13 +634,13 @@
 <span class="sd">    other_settings : Other_Settings, default=None</span>
 <span class="sd">      The other settings for the simulation. If None, the default settings are used.</span>
 
-<span class="sd">    Attributes</span>
-<span class="sd">    -----------</span>
-<span class="sd">    Network : Network (Object)</span>
-<span class="sd">      The network generated by the simulation.</span>
-
-<span class="sd">    Opinion : Float</span>
-<span class="sd">      The opinions of the agents or nodes of the network.</span>
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    After ``run``, read the network from ``model.Network``. Call</span>
+<span class="sd">    ``model.agent_opinion()`` for all agents or pass a zero-based index</span>
+<span class="sd">    for one agent.</span>
+<span class="sd">    The same index selects an agent in ``agent_activity()`` and</span>
+<span class="sd">    ``agent_reluctance()``.</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -737,7 +722,7 @@
 <span class="sd">        Access the agents activity data from the simulated network.</span>
 
 <span class="sd">        Parameters</span>
-<span class="sd">        -----------</span>
+<span class="sd">        ----------</span>
 <span class="sd">        index : int</span>
 <span class="sd">          The index of the agent to access. The index is 0-based. If not provided, all agents are returned.</span>
 <span class="sd">        """</span>
@@ -776,7 +761,7 @@
 <span class="sd">        Access the agents reluctance data from the simulated network.</span>
 
 <span class="sd">        Parameters</span>
-<span class="sd">        -----------</span>
+<span class="sd">        ----------</span>
 <span class="sd">        index : int</span>
 <span class="sd">          The index of the agent to access. The index is 0-based. If not provided, all agents are returned.</span>
 <span class="sd">        """</span>

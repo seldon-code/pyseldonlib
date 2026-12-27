@@ -418,7 +418,7 @@
 </details></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="util.html">util</a></li>
-<li class="toctree-l1"><a class="reference internal" href="packagereference.html">Complete Api Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="packagereference.html">Package reference</a></li>
 </ul>
 </div>
 </nav></div>
@@ -601,18 +601,24 @@
 <dt class="sig sig-object py" id="pyseldonlib.network.Network.switch_direction_flag">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">switch_direction_flag</span></span><a class="headerlink" href="#pyseldonlib.network.Network.switch_direction_flag" title="Link to this definition">#</a></dt>
 <dd><p>Only switches the direction flag. This effectively transposes the network and, simultaneously, changes its representation.</p>
+<p class="rubric">Examples</p>
+<p>N(inc) -&gt; N^T(out)</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pyseldonlib.network.Network.toggle_incoming_outgoing">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">toggle_incoming_outgoing</span></span><a class="headerlink" href="#pyseldonlib.network.Network.toggle_incoming_outgoing" title="Link to this definition">#</a></dt>
 <dd><p>Switches the direction flag <em>without</em> transposing the network (expensive)</p>
+<p class="rubric">Examples</p>
+<p>N(inc) -&gt; N(out)</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="pyseldonlib.network.Network.transpose">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">transpose</span></span><a class="headerlink" href="#pyseldonlib.network.Network.transpose" title="Link to this definition">#</a></dt>
 <dd><p>Transposes the network, without switching the direction flag (expensive).</p>
+<p class="rubric">Examples</p>
+<p>N(inc) -&gt; N(inc)^T</p>
 </dd></dl>
 
 </dd></dl>

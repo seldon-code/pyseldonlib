@@ -467,7 +467,7 @@
 <span class="sd">    Generate n_connections Network for n_agents.</span>
 
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    model_string : str</span>
 <span class="sd">      The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".</span>
 <span class="sd">    n_agents : int</span>
@@ -480,7 +480,7 @@
 <span class="sd">      The seed for the random number generator. If not provided, a random seed is picked.</span>
 
 <span class="sd">    Returns</span>
-<span class="sd">    -----------</span>
+<span class="sd">    -------</span>
 <span class="sd">    Network: The network.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"DeGroot"</span> <span class="ow">or</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"Deffuant"</span><span class="p">:</span>
@@ -517,7 +517,7 @@
 <span class="sd">    Generate a fully connected Network for n_agents.</span>
 
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    model_string : str</span>
 <span class="sd">      The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".</span>
 <span class="sd">    n_agents : int</span>
@@ -528,7 +528,7 @@
 <span class="sd">      The seed for the random number generator. If not provided, a random seed is picked.</span>
 
 <span class="sd">    Returns</span>
-<span class="sd">    -----------</span>
+<span class="sd">    -------</span>
 <span class="sd">    Network: The fully connected network.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"DeGroot"</span> <span class="ow">or</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"Deffuant"</span><span class="p">:</span>
@@ -550,7 +550,7 @@
 <span class="sd">    Generate a square lattice Network.</span>
 
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    model_string : str</span>
 <span class="sd">      The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".</span>
 <span class="sd">    n_edge : int</span>
@@ -559,7 +559,7 @@
 <span class="sd">      The weight of the agent.</span>
 
 <span class="sd">    Returns</span>
-<span class="sd">    -----------</span>
+<span class="sd">    -------</span>
 <span class="sd">    Network: The square lattice network.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"DeGroot"</span> <span class="ow">or</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"Deffuant"</span><span class="p">:</span>
@@ -581,14 +581,14 @@
 <span class="sd">    Generate a Network from a file.</span>
 
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    model_string : str</span>
 <span class="sd">      The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".</span>
 <span class="sd">    file_path : str</span>
 <span class="sd">        The file path.</span>
 
 <span class="sd">    Returns</span>
-<span class="sd">    -----------</span>
+<span class="sd">    -------</span>
 <span class="sd">    Network: The network.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"DeGroot"</span> <span class="ow">or</span> <span class="n">model_string</span> <span class="o">==</span> <span class="s2">"Deffuant"</span><span class="p">:</span>
@@ -610,7 +610,7 @@
 <span class="sd">    Save the network to a file along with weights.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    network : Network</span>
 <span class="sd">      The network.</span>
 <span class="sd">      </span>
@@ -638,7 +638,7 @@
 <span class="sd">    Save the network to a dot file. This is a graph description language file.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    network : Network</span>
 <span class="sd">      The network.</span>
 <span class="sd">      </span>
@@ -666,14 +666,14 @@
 <span class="sd">    Load agents from a file.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    model_string : str</span>
 <span class="sd">      The model string. Allowed values are "DeGroot", "Deffuant", "DeffuantVector", "ActivityDriven", "Inertial", "Float".</span>
 <span class="sd">    file_path : str</span>
 <span class="sd">      The file path.</span>
 <span class="sd">      </span>
 <span class="sd">    Returns</span>
-<span class="sd">    -----------</span>
+<span class="sd">    -------</span>
 <span class="sd">    list: The list of agents.</span>
 <span class="sd">    """</span>
 
@@ -698,7 +698,7 @@
 <span class="sd">    Save agents to a file.</span>
 <span class="sd">    </span>
 <span class="sd">    Parameters</span>
-<span class="sd">    -----------</span>
+<span class="sd">    ----------</span>
 <span class="sd">    network : Network</span>
 <span class="sd">      The network.</span>
 <span class="sd">      </span>
