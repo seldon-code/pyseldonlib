@@ -256,7 +256,7 @@ class Network:
     def transpose(self):
         """Transposes the network, without switching the direction flag (expensive).
 
-        Example:
+        Examples
         --------
           N(inc) -> N(inc)^T
 
@@ -267,7 +267,7 @@ class Network:
     def toggle_incoming_outgoing(self):
         """Switches the direction flag *without* transposing the network (expensive)
 
-        Example:
+        Examples
         --------
           N(inc) -> N(out)
 
@@ -279,7 +279,7 @@ class Network:
     def switch_direction_flag(self):
         """Only switches the direction flag. This effectively transposes the network and, simultaneously, changes its representation.
 
-        Example:
+        Examples
         --------
           N(inc) -> N^T(out)
 

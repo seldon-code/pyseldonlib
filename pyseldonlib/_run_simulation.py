@@ -41,8 +41,8 @@ def run_simulation_from_options(
     """
     Run the simulation using the simulation options object.
 
-    Note
-    ----
+    Notes
+    -----
       The options object must be created using the SimulationOptions class.
 
     Parameters
