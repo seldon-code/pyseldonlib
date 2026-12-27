@@ -13,7 +13,7 @@ A DeGroot calculation
 ---------------------
 
 At each step a person takes a weighted average of the opinions of
-their neighbours. For instance, if we give equal weight to two opinions,
+their neighbours :cite:p:`DeGroot_1974`. If we give equal weight to two opinions,
 0.2 and 0.8, the new value is 0.5. Each person may have a different
 set of neighbours and weights.
 
@@ -38,13 +38,11 @@ on the network. Two disconnected groups can settle on different values.
 See `Hari Plotter <https://seldon-code.github.io/hari-plotter/>`_ for
 ways to examine Seldon output.
 
-Reference
----------
+References
+----------
 
 .. bibliography::
    :style: plain
-
-   DeGroot_1974
 
 .. toctree::
    :maxdepth: 1

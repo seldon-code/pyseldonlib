@@ -15,38 +15,47 @@ kernelspec:
 
 +++
 
-Import the packages
+We start with 200 agents. Each has ten neighbours. The seed fixes the
+initial draw so we can compare runs with different stopping criteria.
 
 ```{code-cell} ipython3
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
 import pyseldonlib
-import pathlib
-import shutil
 ```
 
-Initialize some other settings for the simulation
+Write the opinions every ten steps and keep the initial values as well.
 
 ```{code-cell} ipython3
-other_settings = pyseldonlib.Other_Settings(n_output_agents=10,
-                                         n_output_network= None, 
-                                         print_progress= True, 
-                                         output_initial=True, 
-                                         start_output=1, 
-                                         number_of_agents = 200, 
-                                         connections_per_agent = 10)
+other_settings = pyseldonlib.Other_Settings(
+    n_output_agents=10,
+    n_output_network=None,
+    print_progress=True,
+    output_initial=True,
+    start_output=1,
+    number_of_agents=200,
+    connections_per_agent=10,
+)
 ```
 
-Initialize the model with parameters.
+The solver stops at the convergence tolerance or after 1,000 iterations.
+The output directory must be new. Here we use a temporary directory for
+the files and read the final opinions from the model.
 
 ```{code-cell} ipython3
-model = pyseldonlib.DeGroot_Model(max_iterations=1000,
-                               convergence_tol=1e-6,
-                               rng_seed=120, 
-                               other_settings=other_settings)
-output_dir_path = str("./output")
-if pathlib.Path(output_dir_path).exists():
-  shutil.rmtree(output_dir_path)
-model.run(output_dir_path)
-if pathlib.Path(output_dir_path).exists():
-  shutil.rmtree(output_dir_path)
+model = pyseldonlib.DeGroot_Model(
+    max_iterations=1000,
+    convergence_tol=1e-6,
+    rng_seed=120,
+    other_settings=other_settings,
+)
+with TemporaryDirectory() as directory:
+    model.run(str(Path(directory) / "results"))
+opinions = model.agent_opinion()
+print(len(opinions), min(opinions), max(opinions))
 ```
-### On your local machine you can see a C++ std::out
+
+The last line gives the number of agents and the two extremes of the
+opinion distribution. Their difference tells us how far apart the two
+most distant opinions are at the end of this run.
