@@ -7,7 +7,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>PySeldonlib Documentation &#8212; PySeldon</title>
+<meta name="description" content="Build a network and simulate how opinions change under DeGroot, Deffuant and activity-driven models using the Seldon Python bindings.">
+<meta property="og:url" content="https://seldon-code.github.io/pyseldonlib/index.html">
+<meta property="og:title" content="PySeldonlib">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Build a network and simulate how opinions change under DeGroot, Deffuant and activity-driven models using the Seldon Python bindings.">
+<meta property="og:image" content="https://seldon-code.github.io/pyseldonlib/_static/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connected nodes in a Seldon network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PySeldonlib">
+<meta name="twitter:description" content="Build a network and simulate how opinions change under DeGroot, Deffuant and activity-driven models using the Seldon Python bindings.">
+<meta name="twitter:image" content="https://seldon-code.github.io/pyseldonlib/_static/preview.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "PySeldonlib", "url": "https://seldon-code.github.io/pyseldonlib/", "image": "https://seldon-code.github.io/pyseldonlib/_static/preview.png", "description": "Build a network and simulate how opinions change under DeGroot, Deffuant and activity-driven models using the Seldon Python bindings.", "programmingLanguage": "Python", "codeRepository": "https://github.com/seldon-code/pyseldonlib"}</script>
+    <title>PySeldonlib &#8212; PySeldonlib</title>
   
   
   
@@ -47,6 +61,7 @@
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script data-token="a836639d791d4edcbba80905edadb655" defer="defer" src="https://antics-api.turtletech.us/antics.js"></script>
+    <link rel="canonical" href="https://seldon-code.github.io/pyseldonlib/index.html" />
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -126,8 +141,8 @@
       
     
     
-    <img src="_static/logotext.png" class="logo__image only-light" alt="PySeldon - Home"/>
-    <img src="_static/logotext.png" class="logo__image only-dark pst-js-only" alt="PySeldon - Home"/>
+    <img src="_static/logotext.png" class="logo__image only-light" alt="PySeldonlib - Home"/>
+    <img src="_static/logotext.png" class="logo__image only-dark pst-js-only" alt="PySeldonlib - Home"/>
   
   
 </a></div>
@@ -179,7 +194,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="LICENSE.html">
-    GNU GENERAL PUBLIC LICENSE
+    GNU General Public License
   </a>
 </li>
 
@@ -328,7 +343,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="LICENSE.html">
-    GNU GENERAL PUBLIC LICENSE
+    GNU General Public License
   </a>
 </li>
 
@@ -415,42 +430,39 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <a class="reference internal image-reference" href="https://raw.githubusercontent.com/User-DK/pyseldon/main/res/logotext.png"><img alt="PySeldonlib" class="align-left" src="https://raw.githubusercontent.com/User-DK/pyseldon/main/res/logotext.png" style="width: 700px;" />
-</a>
-<section id="pyseldonlib-documentation">
-<h1>PySeldonlib Documentation<a class="headerlink" href="#pyseldonlib-documentation" title="Link to this heading">#</a></h1>
-<p>Welcome to the <strong>PySeldonlib</strong> Documentation. PySeldonlib is a Python Package for Opinion Dynamics Simulation, an extension of the <a class="reference external" href="https://github.com/seldon-code/seldon">Seldon Framework</a>.
-It provides:</p>
-<ul class="simple">
-<li><p>tools for simulation of various Opinion Dynamics Models like the classical DeGroot Model, Deffuant Model, Activity Driven Model, etc.</p></li>
-<li><p>tools to create, manipulate and study complex networks which are either randomly generated or provided by the user.</p></li>
-<li><p>a clean and robust interface for conducting the simulations.</p></li>
-</ul>
-<section id="opinion-dynamics">
-<h2>Opinion Dynamics<a class="headerlink" href="#opinion-dynamics" title="Link to this heading">#</a></h2>
-<p>Opinion dynamics is a field of study within the realm of complex systems and sociophysics that explores how opinions, beliefs, and attitudes evolve and spread within social networks. It combines elements of physics, social science, and mathematics to understand the mechanisms driving opinion formation and change under various influences, such as personal convictions, peer pressure, media impact, and societal norms.
-Our work contributes to this interdisciplinary field by providing robust tools for simulation and analysis, aiding in the understanding of complex opinion dynamics phenomena <a class="reference external" href="https://github.com/seldon-code">Seldon-Code</a>.</p>
-</section>
-<section id="degroot-model-example">
-<h2>DeGroot Model Example<a class="headerlink" href="#degroot-model-example" title="Link to this heading">#</a></h2>
-<p>The DeGroot model is a model of social influence. It describes how agents in a network can reach a consensus by updating their opinions based on the opinions of their neighbors. The DeGroot model is a simple model of social influence that has been studied extensively in the literature. It is used to model a wide range of social phenomena, such as the spread of information, the formation of opinions, and the emergence of social norms.</p>
-<p>And here is the example of reaching consensus in a network using the DeGroot model.
-We will create a network of 20 agents with random opinions and random connections between them. We will then conduct the simulation.</p>
-<p>Initial opinions of the agents in the network in the range of [0,1] are shown below:</p>
+  <section id="pyseldonlib">
+<h1>PySeldonlib<a class="headerlink" href="#pyseldonlib" title="Link to this heading">#</a></h1>
+<p>The <a class="reference external" href="https://github.com/seldon-code/seldon">Seldon Python bindings</a>
+let us specify who listens to whom and how each opinion changes.
+We can load a network or generate one, then run the DeGroot, Deffuant
+or activity-driven model on it.</p>
+<p>Start with <a class="reference internal" href="install.html"><span class="doc">Installation</span></a> and <a class="reference internal" href="quickstart.html"><span class="doc">Quick Start Guide</span></a>. The
+<a class="reference internal" href="examples/degrootmodel.html"><span class="doc">DeGroot Model (Reaching Consensus)</span></a> example includes the code for a run.</p>
+<section id="a-degroot-calculation">
+<h2>A DeGroot calculation<a class="headerlink" href="#a-degroot-calculation" title="Link to this heading">#</a></h2>
+<p>At each step a person takes a weighted average of the opinions of
+their neighbours. For instance, if we give equal weight to two opinions,
+0.2 and 0.8, the new value is 0.5. Each person may have a different
+set of neighbours and weights.</p>
+<p>The network below has 20 people. We start with randomly assigned
+connections and opinions between 0 and 1.</p>
 <a class="reference internal image-reference" href="_images/initial.png"><img alt="Initial Opinions" class="align-center" src="_images/initial.png" style="width: 600px;" />
 </a>
-<p>Final opinions of the agents in the network after the simulation are shown below:</p>
+<p>We keep the connections fixed and repeat the averaging step.</p>
 <a class="reference internal image-reference" href="_images/final.png"><img alt="Final opinions" class="align-center" src="_images/final.png" style="width: 600px;" />
 </a>
-<p>And we can conclude that the agents have reached a consensus after the simulation.</p>
+<p>The opinions in this run converge to a common value. Agreement depends
+on the network. Two disconnected groups can settle on different values.</p>
+<p>See <a class="reference external" href="https://seldon-code.github.io/hari-plotter/">Hari Plotter</a> for
+ways to examine Seldon output.</p>
 </section>
 <section id="reference">
-<h2>Reference:<a class="headerlink" href="#reference" title="Link to this heading">#</a></h2>
+<h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">#</a></h2>
 <div class="docutils container" id="id1">
 <div role="list" class="citation-list">
 <div class="citation" id="id6" role="doc-biblioentry">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<p>Morris H. Degroot. Reaching a consensus. <em>Journal of the American Statistical Association</em>, 69(345):118–121, 1974. URL: <a class="reference external" href="https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10480137">https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10480137</a>, <a class="reference external" href="https://arxiv.org/abs/https://www.tandfonline.com/doi/pdf/10.1080/01621459.1974.10480137">arXiv:https://www.tandfonline.com/doi/pdf/10.1080/01621459.1974.10480137</a>, <a class="reference external" href="https://doi.org/10.1080/01621459.1974.10480137">doi:10.1080/01621459.1974.10480137</a>.</p>
+<p>Morris H. Degroot. Reaching a consensus. <em>Journal of the American Statistical Association</em>, 69(345):118–121, 1974. <a class="reference external" href="https://www.jstor.org/stable/2285509">doi:10.1080/01621459.1974.10480137</a>.</p>
 </div>
 </div>
 </div>
@@ -462,7 +474,7 @@ We will create a network of 20 agents with random opinions and random connection
 <li class="toctree-l1"><a class="reference internal" href="source/reference/index.html">Reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/index.html">Examples</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
-<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">GNU GENERAL PUBLIC LICENSE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LICENSE.html">GNU General Public License</a></li>
 </ul>
 </div>
 </section>
@@ -506,9 +518,8 @@ We will create a network of 20 agents with random opinions and random connection
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#opinion-dynamics">Opinion Dynamics</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#degroot-model-example">DeGroot Model Example</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-degroot-calculation">A DeGroot calculation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference">Reference</a></li>
 </ul>
   </nav></div>
 
