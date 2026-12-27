@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seldon-code.github.io/pyseldonlib/sitemap.xml

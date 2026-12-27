@@ -52,7 +52,12 @@ html_js_files = [
         {"defer": "defer", "data-token": "a836639d791d4edcbba80905edadb655"},
     ),
 ]
-html_title = "PySeldon"
+html_title = "PySeldonlib"
+html_static_path = ["_static"]
+sys.path.insert(0, os.path.abspath("."))
+extensions.append("manual_metadata")
+html_baseurl = "https://seldon-code.github.io/pyseldonlib/"
+html_extra_path = ["robots.txt", "llms.txt"]
 html_logo = "../res/logotext.png"
 html_favicon = "../res/favicon.ico"
 
