@@ -1,5 +1,8 @@
 """
-The Deffuant Vector Model extends the traditional Deffuant Model to multi-dimensional binary vectors. In this model, each agent’s opinion is represented as a binary vector, where each dimension of the vector can have a value of either 0 or 1. The model describes how agents adjust their binary opinions through random binary encounters, similar to the classical Deffuant approach.
+An opinion in the vector model is a sequence of binary choices. Two agents
+may agree on the first two choices and differ on the third, for example
+``[1, 0, 1]`` and ``[1, 0, 0]``. The threshold now applies to the distance
+between the two vectors.
 
 Model Dynamics
 --------------
@@ -11,8 +14,8 @@ Homophily Threshold:
 
 The Deffuant Model provides insight into how personal interactions and opinion thresholds influence the dynamics of opinion formation and clustering within a group of agents.
 
-Example:
----------
+Example
+-------
 >>> from pathlib import Path
 >>> from tempfile import TemporaryDirectory
 >>> from pyseldonlib import Deffuant_Vector_Model

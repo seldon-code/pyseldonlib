@@ -1,5 +1,8 @@
 """
-The Deffuant Model, also known as the "Mixing of Beliefs among Interacting Agents," describes how agents update their continuous opinions through random binary encounters. In this model, agents only adjust their opinions if the difference between their opinions is below a specified threshold, known as the Homophily Threshold.
+Each encounter pairs two agents. In the scalar Deffuant model they compare
+the distance between their opinions with the homophily threshold. Two agents
+with opinions 0.2 and 0.6 can interact at a threshold of 0.5 but keep their
+opinions at a threshold of 0.3.
 
 Model Dynamics
 --------------
@@ -12,8 +15,8 @@ High Thresholds:
 Low Thresholds:
   When the Homophily Threshold is low, the model results in the formation of several distinct opinion clusters. Agents within the same cluster share similar opinions and are less influenced by agents outside their cluster.
 
-Example:
----------
+Example
+-------
 >>> from pathlib import Path
 >>> from tempfile import TemporaryDirectory
 >>> from pyseldonlib import Deffuant_Model

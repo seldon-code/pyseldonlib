@@ -28,7 +28,7 @@ bibtex_bibfiles = [
   'refs.bib',
   ]
 
-jupyter_execute_notebooks = "auto"
+nb_execution_mode = "auto"
 autosummary_generate = True
 numpydoc_show_class_members = False 
 

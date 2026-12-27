@@ -11,7 +11,7 @@ def run_simulation_from_config_file(
     """Run the simulation using the configuration(toml) file.
 
     Parameters
-    -----------
+    ----------
     config_file_path : str
         The path to the configuration(toml) file.
 
@@ -46,7 +46,7 @@ def run_simulation_from_options(
       The options object must be created using the SimulationOptions class.
 
     Parameters
-    -----------
+    ----------
     options : object
         The simulation options object.
     agent_file_path : str, optional
@@ -69,7 +69,7 @@ def parse_config_file(file_path: str):
     """Parse the toml file and create the simulation options object.
 
     Parameters
-    -----------
+    ----------
     file_path : str
         The path to the toml file.
 

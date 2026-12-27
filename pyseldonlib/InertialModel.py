@@ -1,11 +1,7 @@
 """
-In the study of Social Opinion Dynamics, it is essential to consider various factors that influence the formation and dissemination of opinions within networks of agents. The Activity Driven Inertial Model (or just Inertial Model) expands upon the traditional Activity Driven Model by introducing an additional parameter: the friction coefficient. This model simulates the evolution of opinions over time, capturing the complex interactions that lead to consensus formation, polarization, and the influence of external entities such as bots.
-
-The friction coefficient in this model represents the resistance to change in an agent's opinion, introducing an inertial effect. This concept is akin to physical inertia, where an agent's opinion resists sudden changes, leading to smoother transitions in the opinion landscape. This feature adds realism by modeling how strongly held beliefs or social inertia can slow the pace of opinion change, even in the face of active social interactions.
-
-Like the traditional Activity Driven Model, the Inertial Model is highly configurable, allowing users to explore a wide range of scenarios and behaviors by adjusting parameters related to agent activity, social influence, homophily, and now, opinion inertia. The model also considers the role of bots—agents with fixed opinions—who interact with humans on social media platforms, influencing human-machine interactions in opinion dynamics.
-
-Key features as discussed in the Activity Driven Model:
+The inertial model retains the rate at which each opinion is changing.
+Friction damps this motion. Two agents with the same current opinion and the
+same contacts can therefore move differently at the next step.
 
 Temporal Dynamics
 -----------------
@@ -77,8 +73,8 @@ Friction Coefficient
 --------------------
 The friction coefficient in the Activity Driven Inertial Model represents the resistance to change in an agent's opinion, akin to physical inertia. It introduces an inertial effect that causes opinions to change more gradually, reflecting the persistence of strongly held beliefs and social inertia in opinion dynamics.
 
-Example:
----------
+Example
+-------
 >>> from pathlib import Path
 >>> from tempfile import TemporaryDirectory
 >>> from pyseldonlib import Inertial_Model
@@ -126,14 +122,12 @@ class Inertial_Model(Activity_Driven_Model):
       Controversialness of the issue, must be greater than 0.
 
     homophily : float, default=0.5
-      The extent to which similar agents interact with similar other.
-      Example: If 0.0, agents pick their interaction partners at random.
-               If 1.0, agents interact only with agents of the same opinion.
+      When this is zero, agents choose contacts at random. Increasing the
+      value favors contacts with similar opinions.
 
     reciprocity : float, default=0.5
-      The extent to which agents reciprocate interactions.
-      Example: If 0.0, agents do not reciprocate interactions.
-               If 1.0, agents reciprocate all interactions.
+      Probability of returning a contact. At zero, no contacts are returned.
+      At one, every contact is returned.
 
     K : float, default=3.0
       Social interaction strength.
@@ -280,7 +274,7 @@ class Inertial_Model(Activity_Driven_Model):
         Access the agents reluctance data from the simulated network.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent to access. The index is 0-based. If not provided, all agents are returned.
         """

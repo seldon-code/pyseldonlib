@@ -137,7 +137,7 @@ class Network:
         """The number of edges going out/coming in at `agent_idx` in the network.
 
         Parameters
-        -----------
+        ----------
         agent_idx : int
           The index of the agent. If not provided, the total number of edges in the network is returned.
 
@@ -162,7 +162,7 @@ class Network:
         """The neighbours of the node/agent in the network.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent.
 
@@ -173,7 +173,7 @@ class Network:
         """The weights of the agent.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent.
 
@@ -185,7 +185,7 @@ class Network:
         """Set the weights of the agent.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent.
         weights : list[float]
@@ -201,7 +201,7 @@ class Network:
         """Sets the neighbour indices and weights at agent_idx
 
         Parameters
-        -----------
+        ----------
         agent_idx : int
           The index of the agent.
         buffer_neighbours : list[int]
@@ -220,7 +220,7 @@ class Network:
         """Sets the neighbour indices and sets the weight to a constant value at agent_idx in the network.
 
         Parameters
-        -----------
+        ----------
         agent_idx : int
           The index of the agent.
         buffer_neighbours : list[int]
@@ -239,7 +239,7 @@ class Network:
         """Adds an edge between agent_idx_i and agent_idx_j with weight w
 
         Parameters
-        ------------
+        ----------
         agent_idx_i : int
           The index of the agent.
         agent_idx_j : int

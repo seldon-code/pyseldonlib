@@ -1,9 +1,8 @@
 """
-The DeGroot Model is a fundamental framework in social influence theory, illustrating how agents in a network update their opinions based on the opinions of their neighbors. At its core, the model posits that each agent revises their opinion by taking the weighted average of their neighbors' opinions. This iterative process continues until the opinions converge to a consensus or a stable state.
-
-In practical terms, consider a group of individuals—such as a committee or a team—each holding a subjective probability distribution for an unknown parameter. The DeGroot Model describes how these individuals might converge on a unified subjective probability distribution through iterative opinion updates, effectively pooling their individual insights.
-
-Additionally, the model is versatile and can be applied to scenarios where opinions are represented as point estimates rather than probability distributions. In such cases, the DeGroot Model helps illustrate how a group can achieve consensus on a specific parameter estimate, reflecting the collective judgment of the group.
+An agent in the DeGroot model replaces its opinion by a weighted average of its
+neighbors' opinions. For example, weights of 0.75 and 0.25 on opinions 0.2
+and 0.6 give 0.3 at the next step. Whether repeated updates bring the whole
+network to consensus depends on its connections and weights.
 
 Key features
 ------------
@@ -18,8 +17,8 @@ Consensus Formation:
 
 The DeGroot Model provides a clear and elegant approach to understanding how social influence and information sharing lead to collective agreement within a network of agents.
 
-Example:
----------
+Example
+-------
 >>> from pathlib import Path
 >>> from tempfile import TemporaryDirectory
 >>> from pyseldonlib import DeGroot_Model

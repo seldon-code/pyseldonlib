@@ -1,11 +1,7 @@
 """
-In the study of Social Opinion Dynamics, it is crucial to consider multiple factors that significantly influence the formation and spread of opinions within networks of agents. The Activity Driven Model addresses this by simulating the evolution of opinions over time, capturing the complex interactions that lead to consensus formation, polarization, and the influence of external entities such as bots.
-
-This model is highly configurable, allowing users to explore a wide range of scenarios and behaviors by adjusting parameters related to agent activity, social influence, homophily, and more. It also incorporates recent considerations, such as the role of bots—agents with fixed opinions—who interact with humans on social media platforms, thereby influencing human-machine interactions and their effects on opinion dynamics.
-
-As the name suggests, the `Activity Driven` Model focuses on the activities of agents, which represent the interactions they perform within a social network.
-
-The key features of this models are :
+At each time step, an active agent chooses whom to contact. Activity controls
+how often an agent initiates contact. Homophily affects whom it chooses.
+The contacts can therefore change at every step, even with fixed parameters.
 
 Temporal Dynamics
 -----------------
@@ -73,8 +69,8 @@ covariance_factor:
     Introduces a correlation between an agent's activity level and its reluctance, meaning that activity might influence or be influenced by reluctance.
     Allows for more realistic scenarios where active agents may be more or less open to changing their opinions, depending on the sign of the covariance.
 
-Example:
----------
+Example
+-------
 >>> from pathlib import Path
 >>> from tempfile import TemporaryDirectory
 >>> from pyseldonlib import Activity_Driven_Model
@@ -122,14 +118,12 @@ class Activity_Driven_Model(Base_Model):
       Controversialness of the issue, must be greater than 0.
 
     homophily : float, default=0.5
-      The extent to which similar agents interact with similar other.
-      Example: If 0.0, agents pick their interaction partners at random.
-               If 1.0, agents interact only with agents of the same opinion.
+      When this is zero, agents choose contacts at random. Increasing the
+      value favors contacts with similar opinions.
 
     reciprocity : float, default=0.5
-      The extent to which agents reciprocate interactions.
-      Example: If 0.0, agents do not reciprocate interactions.
-               If 1.0, agents reciprocate all interactions.
+      Probability of returning a contact. At zero, no contacts are returned.
+      At one, every contact is returned.
 
     K : float, default=3.0
       Social interaction strength.
@@ -271,7 +265,7 @@ class Activity_Driven_Model(Base_Model):
         Access the agents activity data from the simulated network.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent to access. The index is 0-based. If not provided, all agents are returned.
         """
@@ -304,7 +298,7 @@ class Activity_Driven_Model(Base_Model):
         Access the agents reluctance data from the simulated network.
 
         Parameters
-        -----------
+        ----------
         index : int
           The index of the agent to access. The index is 0-based. If not provided, all agents are returned.
         """
