@@ -38,19 +38,19 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+  
+  <link href="_static/styles/theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
+<link href="_static/styles/pydata-sphinx-theme.css?digest=366ec14ee10bffa6bf17" rel=stylesheet>
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
   
-  <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=366ec14ee10bffa6bf17"></script>
+  
+  <link rel=preload as=script href="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17">
+<link rel=preload as=script href="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17">
 
     <script src="_static/documentation_options.js?v=8d563738"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
@@ -64,7 +64,7 @@
     <link rel="icon" href="_static/favicon.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Quick Start Guide" href="quickstart.html" />
+    <link rel="next" title="Quick start guide" href="quickstart.html" />
     <link rel="prev" title="PySeldonlib" href="index.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -91,7 +91,8 @@
   
   
   
-  <dialog id="pst-search-dialog">
+  
+  <dialog id="pst-search-dialog" tabindex="-1">
     
 <form class="bd-search d-flex align-items-center"
       action="search.html"
@@ -106,7 +107,7 @@
          autocorrect="off"
          autocapitalize="off"
          spellcheck="false"/>
-  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+  <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
 </form>
   </dialog>
 
@@ -166,7 +167,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="quickstart.html">
-    Quick Start Guide
+    Quick start guide
   </a>
 </li>
 
@@ -209,10 +210,10 @@
         <div class="navbar-item navbar-persistent--container">
           
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
         </div>
       
@@ -265,10 +266,10 @@
   
     <div class="navbar-persistent--mobile">
 
-<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-keyshortcuts="Control+K" data-bs-placement="bottom" data-bs-toggle="tooltip">
  <i class="fa-solid fa-magnifying-glass"></i>
  <span class="search-button__default-text">Search</span>
- <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+ <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
 </button>
     </div>
   
@@ -313,7 +314,7 @@
 
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="quickstart.html">
-    Quick Start Guide
+    Quick start guide
   </a>
 </li>
 
@@ -454,24 +455,24 @@
                   
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
-<section id="python-package-index-pypi">
-<h2>Python Package Index (PYPI)<a class="headerlink" href="#python-package-index-pypi" title="Link to this heading">#</a></h2>
-<p>You can install the package from PYPI using <cite>pip</cite>:</p>
+<section id="pypi-installation">
+<h2>PyPI installation<a class="headerlink" href="#pypi-installation" title="Link to this heading">#</a></h2>
+<p>You can install the package from PyPI using <cite>pip</cite>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pyseldonlib
 </pre></div>
 </div>
 </section>
 <section id="from-source">
-<h2>From Source<a class="headerlink" href="#from-source" title="Link to this heading">#</a></h2>
+<h2>From source<a class="headerlink" href="#from-source" title="Link to this heading">#</a></h2>
 <section id="create-and-activate-the-environment">
-<h3>Create and Activate the Environment<a class="headerlink" href="#create-and-activate-the-environment" title="Link to this heading">#</a></h3>
+<h3>Create and activate the environment<a class="headerlink" href="#create-and-activate-the-environment" title="Link to this heading">#</a></h3>
 <p>Create a new <cite>micromamba</cite> environment and activate it:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>micromamba<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml
 
 $<span class="w"> </span>micromamba<span class="w"> </span>activate<span class="w"> </span>pyseldonenv
 </pre></div>
 </div>
-<p>If you get problem with micromamba can look at the installation documentation <a class="reference external" href="https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html">here</a></p>
+<p>If you run into trouble with micromamba, see the installation documentation <a class="reference external" href="https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html">here</a>.</p>
 </section>
 <section id="build">
 <h3>Build<a class="headerlink" href="#build" title="Link to this heading">#</a></h3>
@@ -480,8 +481,8 @@ $<span class="w"> </span>micromamba<span class="w"> </span>activate<span class="
 </pre></div>
 </div>
 </section>
-<section id="install-python-package">
-<h3>Install Python package<a class="headerlink" href="#install-python-package" title="Link to this heading">#</a></h3>
+<section id="install-the-package">
+<h3>Install the package<a class="headerlink" href="#install-the-package" title="Link to this heading">#</a></h3>
 <p>Use <cite>pip</cite> to install the package:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
@@ -525,7 +526,7 @@ $<span class="w"> </span>micromamba<span class="w"> </span>activate<span class="
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Quick Start Guide</p>
+        <p class="prev-next-title">Quick start guide</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -548,11 +549,11 @@ $<span class="w"> </span>micromamba<span class="w"> </span>activate<span class="
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-package-index-pypi">Python Package Index (PYPI)</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-source">From Source</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-and-activate-the-environment">Create and Activate the Environment</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pypi-installation">PyPI installation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-source">From source</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#create-and-activate-the-environment">Create and activate the environment</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#build">Build</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-python-package">Install Python package</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#install-the-package">Install the package</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#run-the-tests">Run the tests</a></li>
 </ul>
 </li>
@@ -580,9 +581,9 @@ $<span class="w"> </span>micromamba<span class="w"> </span>activate<span class="
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+  
+  <script defer src="_static/scripts/bootstrap.js?digest=366ec14ee10bffa6bf17"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=366ec14ee10bffa6bf17"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -615,7 +616,7 @@ $<span class="w"> </span>micromamba<span class="w"> </span>activate<span class="
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.26.0.
 </p></div>
       
     </div>

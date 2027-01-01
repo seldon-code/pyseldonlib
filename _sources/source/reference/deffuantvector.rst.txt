@@ -1,5 +1,5 @@
-Deffuant Vector Model
-======================
+Deffuant vector model
+=====================
 
 .. automodule:: pyseldonlib.DeffuantVectorModel
    :members: True

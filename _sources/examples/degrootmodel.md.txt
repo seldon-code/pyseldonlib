@@ -11,7 +11,7 @@ kernelspec:
   name: python3
 ---
 
-# DeGroot Model (Reaching Consensus)
+# DeGroot model (reaching consensus)
 
 +++
 
@@ -39,7 +39,7 @@ other_settings = pyseldonlib.Other_Settings(
 )
 ```
 
-The solver stops at the convergence tolerance or after 1,000 iterations.
+The solver stops at the convergence tolerance or at the 1,000-step limit.
 The output directory must be new. Here we use a temporary directory for
 the files and read the final opinions from the model.
 
@@ -56,6 +56,6 @@ opinions = model.agent_opinion()
 print(len(opinions), min(opinions), max(opinions))
 ```
 
-The last line gives the number of agents and the two extremes of the
+The final opinions output lists the agent count and the two extremes of the
 opinion distribution. Their difference tells us how far apart the two
 most distant opinions are at the end of this run.

@@ -1,4 +1,4 @@
-Deffuant Model
+Deffuant model
 ==============
 
 .. automodule:: pyseldonlib.DeffuantModel

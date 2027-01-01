@@ -23,7 +23,7 @@ Some things that will increase the chance that your pull request is accepted:
 - Write tests.
 - Follow the commit-style below.
 
-## Commit Style
+## Commit style
 
 A sample **good commit** is:
 
@@ -45,7 +45,7 @@ A good commit should have:
   namespace or the functionality you have added **something:**
 - A line describing **something:**
 - An _(optional)_ subheading with more details
-- An _(optional)_ paragraph or essay on why the change was done and anything else you want to share with the devs.
+- An _(optional)_ paragraph or essay on why the change was done and anything else to share with the devs.
 - **Co-authorship** IS MANDATORY if applicable. Even if you just had a sandwich
   with the other person. It won't kill you to share, or to write that.
 
