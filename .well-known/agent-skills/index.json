@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "pyseldonlib",
+      "type": "skill-md",
+      "description": "Python bindings documentation for Seldon opinion-dynamics models (DeGroot, Deffuant, activity-driven networks).",
+      "url": "https://seldon-code.github.io/pyseldonlib/.well-known/agent-skills/pyseldonlib/SKILL.md",
+      "digest": "sha256:1d02156cbf922c217808b57d45e9dbd80d2b59a15a49740045ddb9b418e66b39"
+    }
+  ]
+}
