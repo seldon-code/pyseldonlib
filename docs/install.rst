@@ -1,20 +1,20 @@
 Installation
 =============
 
-Python Package Index (PYPI)
----------------------------
-You can install the package from PYPI using `pip`:
+PyPI installation
+-----------------
+You can install the package from PyPI using `pip`:
 
 .. code-block:: bash
 
     $ pip install pyseldonlib
 
 
-From Source
---------------
+From source
+-----------
 
-Create and Activate the Environment
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Create and activate the environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Create a new `micromamba` environment and activate it:
 
@@ -25,7 +25,7 @@ Create a new `micromamba` environment and activate it:
   $ micromamba activate pyseldonenv
 
 
-If you get problem with micromamba can look at the installation documentation `here <https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html>`_
+If you run into trouble with micromamba, see the installation documentation `here <https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html>`_.
 
 Build
 ~~~~~
@@ -36,8 +36,8 @@ Set up the build directory with `meson`:
    $ meson setup build
 
 
-Install Python package
-~~~~~~~~~~~~~~~~~~~~~~~
+Install the package
+~~~~~~~~~~~~~~~~~~~
 Use `pip` to install the package:
 
 .. code-block:: bash

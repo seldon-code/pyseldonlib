@@ -1,4 +1,4 @@
-Activity Driven Inertial Model
+Activity-driven inertial model
 ==============================
 
 .. automodule:: pyseldonlib.InertialModel

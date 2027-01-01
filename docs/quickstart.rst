@@ -1,4 +1,4 @@
-Quick Start Guide
+Quick start guide
 =================
 
 This guide will help you get started with the basics of using the `pyseldonlib` package.
@@ -25,10 +25,10 @@ Usage
         output_dir_path="path/to/output"
     )
 
-This will run the simulation as per the configuration file and save the output files in the specified directory.
+This call runs the simulation according to the configuration file and saves the output files in the specified directory.
 
-Configuration TOML file Format
-------------------------------
+Configuration file format
+-------------------------
 
 .. code-block:: toml
 
