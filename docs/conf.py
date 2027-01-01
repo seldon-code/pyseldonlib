@@ -41,12 +41,13 @@ autodoc_default_options = {
 }
 
 templates_path = ['source/_templates']
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '.well-known']
 
 
 # -- Options for HTML output -------------------------------------------------
 html_theme = 'pydata_sphinx_theme'
 html_js_files = [
+    ("webmcp.js", {"defer": "defer"}),
     (
         "https://antics-api.turtletech.us/antics.js",
         {"defer": "defer", "data-token": "a836639d791d4edcbba80905edadb655"},
