@@ -11,7 +11,7 @@ kernelspec:
   name: python3
 ---
 
-# Example Usage of the Network Class from the pyseldonlib Package
+# Network class usage in pyseldonlib
 
 ```{code-cell} ipython3
 # Import necessary modules

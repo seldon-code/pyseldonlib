@@ -1,4 +1,4 @@
-network
+Network
 =======
 
 .. automodule:: pyseldonlib.network

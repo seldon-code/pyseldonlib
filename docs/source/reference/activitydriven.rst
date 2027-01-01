@@ -1,4 +1,4 @@
-Activity Driven Model
+Activity-driven model
 =====================
 
 .. automodule:: pyseldonlib.ActivityDrivenModel

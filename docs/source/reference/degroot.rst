@@ -1,4 +1,4 @@
-DeGroot Model
+DeGroot model
 =============
 
 .. automodule:: pyseldonlib.DeGrootModel

@@ -1,7 +1,7 @@
 Reference
 =============
 
-This is the class and function reference of PySeldon.
+This reference lists the classes and functions of PySeldon.
 
 ..  toctree::
     :maxdepth: 4
